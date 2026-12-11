@@ -1,0 +1,149 @@
+:root {
+      --fundo: #0f172a;
+      --cartao: #1e293b;
+      --texto: #f8fafc;
+      --texto-suave: #94a3b8;
+      --destaque: #3b82f6;
+      --destaque-hover: #2563eb;
+      --borda: #334155;
+      --sucesso-fundo: rgba(34, 197, 94, 0.12);
+      --sucesso-borda: rgba(34, 197, 94, 0.35);
+      --erro-fundo: rgba(239, 68, 68, 0.12);
+      --erro-borda: rgba(239, 68, 68, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--fundo);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--cartao);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input[type="url"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--borda);
+      background-color: var(--fundo);
+      color: var(--texto);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="url"]:focus {
+      border-color: var(--destaque);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: none;
+      background-color: var(--destaque);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    button:hover {
+      background-color: var(--destaque-hover);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .resultado.visivel {
+      display: block;
+    }
+
+    .box-sucesso,
+    .box-erro {
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .box-sucesso {
+      background-color: var(--sucesso-fundo);
+      border: 1px solid var(--sucesso-borda);
+    }
+
+    .box-erro {
+      background-color: var(--erro-fundo);
+      border: 1px solid var(--erro-borda);
+      color: #fecaca;
+    }
+
+    .link-linha {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-linha a {
+      color: #ffffff;
+      background-color: transparent;
+      text-decoration: none;
+      word-break: break-all;
+      font-weight: 500;
+    }
+
+    .link-linha a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-copiar {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--borda);
+    }
+
+    .btn-copiar:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }

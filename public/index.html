@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encurtador de Links</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+    <h1>Encurtador de Links</h1>
+
+    <form id="form-encurtar">
+      <input
+        type="url"
+        id="url-original"
+        placeholder="https://exemplo.com/pagina-muito-longa"
+        required
+      />
+      <button type="submit" id="btn-enviar">Encurtar</button>
+    </form>
+
+    <section id="resultado" class="resultado" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const form = document.getElementById('form-encurtar');
+    const input = document.getElementById('url-original');
+    const btnEnviar = document.getElementById('btn-enviar');
+    const resultado = document.getElementById('resultado');
+
+    function mostrarErro(mensagem) {
+      resultado.className = 'resultado visivel';
+      resultado.innerHTML = `<div class="box-erro">${mensagem}</div>`;
+    }
+
+    function mostrarSucesso(urlEncurtada) {
+      resultado.className = 'resultado visivel';
+      resultado.innerHTML = `
+        <div class="box-sucesso">
+          <span>Link criado com sucesso:</span>
+          <div class="link-linha">
+            <a href="${urlEncurtada}" target="_blank" rel="noopener noreferrer">${urlEncurtada}</a>
+            <button type="button" class="btn-copiar" id="btn-copiar">Copiar</button>
+          </div>
+        </div>
+      `;
+
+      const btnCopiar = document.getElementById('btn-copiar');
+      btnCopiar.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(urlEncurtada);
+          btnCopiar.textContent = 'Copiado!';
+          setTimeout(() => {
+            btnCopiar.textContent = 'Copiar';
+          }, 1500);
+        } catch {
+          btnCopiar.textContent = 'Erro ao copiar';
+        }
+      });
+    }
+
+    form.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = 'Gerando...';
+
+      try {
+        const resposta = await fetch('/encurtar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ urlOriginal: input.value.trim() })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+          mostrarErro(dados.erro || 'Não foi possível encurtar o link.');
+          return;
+        }
+
+        mostrarSucesso(dados.urlEncurtada);
+        input.value = '';
+      } catch {
+        mostrarErro('Não foi possível conectar ao servidor. Verifique se o Node está rodando.');
+      } finally {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = 'Encurtar';
+      }
+    });
+  </script>
+</body>
+</html>
